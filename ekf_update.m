@@ -57,14 +57,14 @@ H(3, 2) = -g * c_ph * s_th; % d(az)/dtheta
 % --- Magnetometer Jacobian (rows 4-6, columns 1-3) ---
 % We use analytical derivatives of the rotation matrix transpose Rt
 % Rt = R_x(-phi) * R_y(-theta) * R_z(-psi)
-Rx = [1, 0, 0; 0, c_ph, -s_ph; 0, s_ph, c_ph];
-Ry = [c_th, 0, s_th; 0, 1, 0; -s_th, 0, c_th];
-Rz = [c_ps, -s_ps, 0; s_ps, c_ps, 0; 0, 0, 1];
+Rx = [1, 0, 0; 0, c_ph, s_ph; 0, -s_ph, c_ph];
+Ry = [c_th, 0, -s_th; 0, 1, 0; s_th, 0, c_th];
+Rz = [c_ps, s_ps, 0; -s_ps, c_ps, 0; 0, 0, 1];
 
 % Matrix derivatives
-dRx_dphi = [0, 0, 0; 0, -s_ph, -c_ph; 0, c_ph, -s_ph];
-dRy_dtheta = [-s_th, 0, c_th; 0, 0, 0; -c_th, 0, -s_th];
-dRz_dpsi = [-s_ps, -c_ps, 0; c_ps, -s_ps, 0; 0, 0, 0];
+dRx_dphi = [0, 0, 0; 0, -s_ph, c_ph; 0, -c_ph, -s_ph];
+dRy_dtheta = [-s_th, 0, -c_th; 0, 0, 0; c_th, 0, -s_th];
+dRz_dpsi = [-s_ps, c_ps, 0; -c_ps, -s_ps, 0; 0, 0, 0];
 
 dRt_dphi = dRx_dphi * Ry * Rz;
 dRt_dtheta = Rx * dRy_dtheta * Rz;
